@@ -1,7 +1,10 @@
-﻿# SD Webui Tabs Extension
+﻿# SD Webui Tabs Extension (reForge / Gradio 6)
+
+> Port of [Haoming02/sd-webui-tabs-extension](https://github.com/Haoming02/sd-webui-tabs-extension) updated for [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) and **Gradio 6** (`visible="hidden"` helper controls, lazy `img2img` and `Settings` hydration, Svelte 5 `Accordion`/`InputAccordion` decoupling, lazy selectable `Scripts` mount/unmount observer, and `Reload UI` safety).
+
 This is an Extension for the [Automatic1111 Webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui), which replaces the regular Extension layout with a **Tabs** layout instead.
 
-> Compatible with [Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge)
+> Compatible with [Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 4 & Gradio 6)
 
 <p align="center">
 <img src="ui.png" width=768><br>

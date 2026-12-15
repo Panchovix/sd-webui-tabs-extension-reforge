@@ -1,4 +1,4 @@
-from modules.script_callbacks import on_before_ui, on_ui_settings
+from modules.script_callbacks import on_ui_settings
 from modules.shared import OptionInfo, opts
 
 
@@ -106,29 +106,4 @@ def add_ui_settings():
     )
 
 
-def load_ui_settings():
-    import os.path
-
-    color = getattr(opts, "tabs_ex_act_color", "greenyellow").strip().lower()
-
-    CSS = os.path.join(os.path.dirname(os.path.dirname(__file__)), "style.css")
-    with open(CSS, "r") as file:
-        styles = file.readlines()
-
-    ln = 1
-    assert "--tabs-highlight-color:" in styles[ln]
-
-    key, part = styles[ln].split(":")
-    current_color = part.split(";")[0].strip().lower()
-
-    if current_color == color:
-        return
-
-    styles[ln] = f"{key}: {color};\n"
-
-    with open(CSS, "w") as file:
-        file.writelines(styles)
-
-
 on_ui_settings(add_ui_settings)
-on_before_ui(load_ui_settings)
