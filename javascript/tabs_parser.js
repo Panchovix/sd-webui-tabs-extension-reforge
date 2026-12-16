@@ -52,6 +52,22 @@ class TabsExtensionParser {
         if (g6Content) {
             const panel = document.createElement("div");
             panel.className = "tabs-ex-panel";
+            const skipClasses = new Set([
+                "block",
+                "gradio-accordion",
+                "gr-accordion",
+                "input-accordion",
+                "padded",
+                "hide",
+                "hidden",
+                "open",
+                "tabs-ex-panel",
+            ]);
+            for (const cls of accordion.classList) {
+                if (!skipClasses.has(cls) && !cls.startsWith("svelte-")) {
+                    panel.classList.add(cls);
+                }
+            }
             panel.style.display = "none";
             panel.appendChild(g6Content);
             return panel;
